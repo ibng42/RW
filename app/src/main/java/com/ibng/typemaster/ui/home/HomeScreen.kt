@@ -45,7 +45,7 @@ private val wordCounts = listOf(10, 25, 50, 100)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(vm: TypingViewModel, onStart: () -> Unit, onLessons: () -> Unit, onStatistics: () -> Unit) {
+fun HomeScreen(vm: TypingViewModel, onStart: () -> Unit, onLessons: () -> Unit, onStatistics: () -> Unit, onSettings: () -> Unit, onProgress: () -> Unit) {
     val config by vm.config.collectAsStateWithLifecycle()
     val kb by vm.keyboardPrefs.collectAsStateWithLifecycle()
     var customDuration by rememberSaveable { mutableStateOf(false) }
@@ -92,6 +92,8 @@ fun HomeScreen(vm: TypingViewModel, onStart: () -> Unit, onLessons: () -> Unit, 
                 onClick = onLessons,
                 modifier = Modifier.fillMaxWidth().height(48.dp)
             ) { Text("Lessons") }
+            OutlinedButton(onClick = onProgress, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text("Goals & Achievements") }
+            OutlinedButton(onClick = onSettings, modifier = Modifier.fillMaxWidth().height(48.dp)) { Text("Settings & Backup") }
             OutlinedButton(
                 onClick = onStatistics,
                 modifier = Modifier.fillMaxWidth().height(48.dp)

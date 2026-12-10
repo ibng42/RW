@@ -11,6 +11,21 @@ interface TypeMasterDao {
     @Insert
     suspend fun insertSession(session: TestSessionEntity): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertSessions(sessions: List<TestSessionEntity>)
+
+    @Query("SELECT * FROM lesson_progress")
+    suspend fun getAllLessonProgress(): List<LessonProgressEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertLessonProgressList(items: List<LessonProgressEntity>)
+
+    @Query("DELETE FROM lesson_progress")
+    suspend fun clearLessonProgress()
+
+    @Query("DELETE FROM test_sessions")
+    suspend fun clearAllSessions()
+
     @Query("SELECT * FROM test_sessions ORDER BY completedAt DESC")
     fun observeRecentSessions(): Flow<List<TestSessionEntity>>
 

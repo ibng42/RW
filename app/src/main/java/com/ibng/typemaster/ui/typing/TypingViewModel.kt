@@ -53,7 +53,8 @@ data class KeyPress(val unit: String, val seq: Int)
 
 class TypingViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val repository = TypeMasterRepository(TypeMasterDatabase.getInstance(application).typeMasterDao())
+    private val database = TypeMasterDatabase.getInstance(application)
+    private val repository = TypeMasterRepository(database.typeMasterDao(), database)
     val recentSessions = repository.recentSessions
     val lessonProgress = repository.lessonProgress
 
@@ -78,6 +79,17 @@ class TypingViewModel(application: Application) : AndroidViewModel(application) 
 
     private val _fontScale = MutableStateFlow(1f)
     val fontScale: StateFlow<Float> = _fontScale.asStateFlow()
+    private val _showTimer = MutableStateFlow(true)
+    val showTimer: StateFlow<Boolean> = _showTimer.asStateFlow()
+    private val _typingWidth = MutableStateFlow(100)
+    val typingWidth: StateFlow<Int> = _typingWidth.asStateFlow()
+
+    fun applyAppSettings(font: Float, width: Int, timer: Boolean, keyboard: Boolean) {
+        _fontScale.value = font.coerceIn(0.8f, 1.5f)
+        _typingWidth.value = width.coerceIn(60, 100)
+        _showTimer.value = timer
+        _keyboardPrefs.update { it.copy(show = keyboard) }
+    }
 
     private val _sessionConfig = MutableStateFlow(TestConfig())
     /** The configuration of the running/last session (a lesson uses its own language and text). */

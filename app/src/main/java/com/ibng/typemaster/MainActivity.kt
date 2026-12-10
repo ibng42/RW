@@ -9,6 +9,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.ibng.typemaster.navigation.TypeMasterApp
+import com.ibng.typemaster.data.preferences.AppPreferences
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ibng.typemaster.ui.theme.TypeMasterTheme
 
 class MainActivity : ComponentActivity() {
@@ -16,7 +19,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            TypeMasterTheme {
+            val settings by AppPreferences(applicationContext).settings.collectAsStateWithLifecycle(initialValue = com.ibng.typemaster.data.preferences.AppSettings())
+            TypeMasterTheme(themeMode = settings.theme) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     TypeMasterApp()
                 }

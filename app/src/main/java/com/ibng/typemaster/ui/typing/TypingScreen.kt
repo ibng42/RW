@@ -77,6 +77,8 @@ fun TypingScreen(vm: TypingViewModel, onExit: () -> Unit, onFinished: () -> Unit
     val title by vm.sessionTitle.collectAsStateWithLifecycle()
     val session by vm.session.collectAsStateWithLifecycle()
     val fontScale by vm.fontScale.collectAsStateWithLifecycle()
+    val showTimer by vm.showTimer.collectAsStateWithLifecycle()
+    val typingWidth by vm.typingWidth.collectAsStateWithLifecycle()
 
     BackHandler(onBack = onExit)
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.pause() }
@@ -122,7 +124,7 @@ fun TypingScreen(vm: TypingViewModel, onExit: () -> Unit, onFinished: () -> Unit
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val timeText = if (live.timeLeftMs != null) formatClock((live.timeLeftMs!! + 999) / 1000)
                 else formatClock(live.elapsedMs / 1000)
-                MetricTile("Time", timeText, Modifier.weight(1f))
+                if (showTimer) MetricTile("Time", timeText, Modifier.weight(1f))
                 MetricTile("WPM", live.wpm.toInt().toString(), Modifier.weight(1f))
                 MetricTile("CPM", live.cpm.toInt().toString(), Modifier.weight(1f))
                 MetricTile("Accuracy", live.accuracy?.let { "${it.toInt()}%" } ?: "—", Modifier.weight(1f))
@@ -130,7 +132,7 @@ fun TypingScreen(vm: TypingViewModel, onExit: () -> Unit, onFinished: () -> Unit
             }
 
             Card(
-                Modifier.weight(1f).fillMaxWidth().clickable {
+                Modifier.weight(1f).fillMaxWidth(typingWidth / 100f).clickable {
                     if (!paused) {
                         focusRequester.requestFocus()
                         keyboard?.show()

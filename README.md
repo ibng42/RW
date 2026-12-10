@@ -1,28 +1,37 @@
-# TypeMaster (Stage 3)
+# TypeMaster (Stage 4)
 
-Native Android typing-practice app built with Kotlin, Jetpack Compose, Material 3 and MVVM. Package: `com.ibng.typemaster`.
+Native Android typing-practice app built with Kotlin, Jetpack Compose, Material 3, MVVM, Room and DataStore. Package: `com.ibng.typemaster`.
 
-## Stage 3 additions
-- Room database (`typemaster.db`) for local, offline persistence.
-- Test history: saves title, language, mode, WPM, CPM, accuracy, correct/incorrect characters, duration, consistency, weak-key summary and completion timestamp.
-- Statistics screen reachable from Home: total tests, personal-best WPM, average WPM/accuracy, today / last 7 days / last 30 days summaries.
-- WPM and accuracy trend charts based on recent saved tests.
-- Lesson progress: attempts, best WPM, best accuracy, last-practiced time and completion flag. A lesson is marked complete when an attempt reaches at least 80% accuracy.
-- Individual history deletion and clear-history action.
-- Existing Stage 1 + Stage 2 typing, lesson and keyboard features are retained.
+## Stage 4 additions
+- Settings screen with System / Light / Dark theme selection.
+- Persisted typing font scale, typing area width, timer visibility, on-screen keyboard visibility, keyboard-sound preference and daily test goal using DataStore.
+- JSON backup export and import for Room test sessions and lesson progress. Import validates the TypeMaster backup marker/version and replaces the current records transactionally.
+- Reset All Progress clears test history, lesson progress and saved app preferences after confirmation.
+- Daily goal progress based on the number of completed saved tests.
+- Daily streak based on local calendar days with at least one completed saved test.
+- XP and level summary derived from saved correct characters and accuracy.
+- Achievement badges for first test, 10/100 tests, 30 WPM, 98% accuracy and 7-day streak.
+- Daily challenge (date-based target of 1–3 completed tests).
+- Self speed comparison: average WPM against personal-best WPM.
+
+## Existing features retained
+- Stage 1 typing engine, timer modes, WPM/CPM/accuracy, result screen and English/Bengali input.
+- Stage 2 lessons, virtual keyboard and finger-zone guidance.
+- Stage 3 Room history, lesson progress and statistics charts.
 
 ## Data and privacy
-- All history and lesson progress are stored locally on the device using Room.
-- No login, backend, cloud sync or internet permission is added.
-- Clearing test history does not clear lesson progress.
-- Database schema is currently version 1. Back up important data before installing future builds that change the schema.
+- All test history and lesson progress are stored locally on the device.
+- Settings are stored locally using Preferences DataStore.
+- No login, backend, cloud sync or new internet permission is added.
+- JSON import replaces existing test history and lesson progress; export currently includes those Room records, not DataStore preferences.
+- Reset All Progress deletes all Room history/progress and resets DataStore preferences.
 
-## Current limitations / later work
-- JSON export/import and reset-all-progress are not included yet.
-- Daily goal, streak, XP, levels, badges and typing challenges are not included yet.
-- Settings screen, manual theme/font controls and sound controls are not included yet.
+## Known limitations
+- The keyboard sound setting is persisted, but audible key playback is not yet connected to the typing engine.
+- Font family selection and a custom font picker are not included; font size is adjustable.
+- Speed comparison is against the user's own average and personal best, not other users.
+- XP, levels, streaks and badges are derived from saved test history; deleting history can reduce these values.
 - Avro/Bijoy are not bundled as input engines; Bengali typing uses an installed Android IME.
-- History is shown newest-first. The WPM/accuracy charts show the latest 12 saved sessions.
 
 ## Build
 - JDK 17, Android SDK 35, Gradle 8.10.2.
@@ -32,6 +41,3 @@ Native Android typing-practice app built with Kotlin, Jetpack Compose, Material 
 
 ## Lesson content
 Lesson assets are in `app/src/main/assets/english/lessons.txt` and `app/src/main/assets/bengali/lessons.txt`. Bengali lesson text should be proof-read by a native speaker.
-
-## Physical keyboard shortcuts
-`Esc` pause/resume · `Ctrl+R` restart · `Ctrl+V` blocked during a test.
