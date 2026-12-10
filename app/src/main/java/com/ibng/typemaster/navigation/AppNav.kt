@@ -2,9 +2,12 @@ package com.ibng.typemaster.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ibng.typemaster.data.preferences.AppPreferences
+import com.ibng.typemaster.data.preferences.AppSettings
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -34,7 +37,9 @@ fun TypeMasterApp() {
     // Activity-scoped: shared by Home (config), Lessons, Typing (session) and Result.
     val vm: TypingViewModel = viewModel()
     val context = LocalContext.current
-    val appSettings by AppPreferences(context.applicationContext).settings.collectAsStateWithLifecycle(initialValue = com.ibng.typemaster.data.preferences.AppSettings())
+    val appPreferences = remember(context) { AppPreferences(context.applicationContext) }
+    val appSettingsState = appPreferences.settings.collectAsStateWithLifecycle(initialValue = AppSettings())
+    val appSettings = appSettingsState.value
     LaunchedEffect(appSettings) {
         vm.applyAppSettings(appSettings.fontScale, appSettings.typingWidth, appSettings.showTimer, appSettings.showKeyboard)
     }
