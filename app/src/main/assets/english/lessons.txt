@@ -1,0 +1,59 @@
+# Format: @lesson id | LEVEL | CATEGORY | title   (body lines follow, joined with spaces)
+@lesson en-home-1 | BEGINNER | HOME_ROW | Home row: index fingers
+fff jjj fjf jfj ffj jjf fjj jff fj jf fjfj jfjf fff jjj fjf jfj
+@lesson en-home-2 | BEGINNER | HOME_ROW | Home row: all fingers
+asdf jkl; asdf jkl; fads jags lads sad dad fall flask ask add all as; sad lad; ask dad; a flask; a salad
+@lesson en-home-3 | INTERMEDIATE | HOME_ROW | Home row words
+a lad had a flask; a dad asks a lass; flaks shall add all; half a salad; shall dad ask; glad flash slash; a sad lass shall dash; all ask dad
+@lesson en-top-1 | BEGINNER | TOP_ROW | Top row: first words
+we you our pet type tower write power quote pretty route trip quiet outer
+@lesson en-top-2 | INTERMEDIATE | TOP_ROW | Top row sentences
+type your report; write the quote; they equip every tower; our pure poetry; pretty puppy; require quiet power; ripe pepper pie
+@lesson en-top-3 | ADVANCED | TOP_ROW | Top and home row mix
+the quick fox quietly jumped; your report was properly written; people who type perfectly practice daily; her power prop worked
+@lesson en-bot-1 | BEGINNER | BOTTOM_ROW | Bottom row letters
+zip zap zoo vex box can man ban bun mix nix cab van zinc mimic
+@lesson en-bot-2 | INTERMEDIATE | BOTTOM_ROW | Bottom row with , . /
+can, man, ban. box, zinc, mix. come, zoom, buzz. a/b b/c m/n. calm, brave, nimble. vex, bomb, zinc.
+@lesson en-upper-1 | BEGINNER | UPPERCASE | Capital names
+Alan Bob Carl Dana Eric Fiona Gary Hana Ivan Jack Kate Liam Maya Noah Olive Paul
+@lesson en-upper-2 | INTERMEDIATE | UPPERCASE | Days and months
+Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July
+@lesson en-upper-3 | ADVANCED | UPPERCASE | Title case
+The Quick Brown Fox Jumps Over The Lazy Dog While Paris, London, Tokyo And Dhaka Sleep
+@lesson en-num-1 | BEGINNER | NUMBERS | Single and double digits
+1 2 3 4 5 6 7 8 9 0 12 34 56 78 90 10 20 30 40 50
+@lesson en-num-2 | INTERMEDIATE | NUMBERS | Four-digit numbers
+2024 1999 3501 7482 6019 8245 1357 2468 9087 1234 5678 4096 1024 2048
+@lesson en-num-3 | ADVANCED | NUMBERS | Numbers in sentences
+Room 204 on floor 12 holds 1250 books; the total is 3400 and 2718 more arrive on 05 06 2027
+@lesson en-sym-1 | BEGINNER | SYMBOLS | Number-row symbols
+! @ # $ % ^ & * ( ) ! @ # $ % ^ & * ( )
+@lesson en-sym-2 | INTERMEDIATE | SYMBOLS | Everyday symbols
+50% off $19.99 #1 @home a+b=c (x*y)-z user@example.com tom&jerry 5>3 2<4
+@lesson en-sym-3 | ADVANCED | SYMBOLS | Code-like text
+if (a >= 10 && b != 0) { total = a * b + 5%3; } email: name_1@mail.com cost = $45.50 + 8% tax
+@lesson en-punc-1 | BEGINNER | PUNCTUATION | Basic punctuation
+Yes. No. Maybe, perhaps; later: now! Why? Where? When! Hello, friend.
+@lesson en-punc-2 | INTERMEDIATE | PUNCTUATION | Quotes and apostrophes
+She said, "Come here!" He asked, "Why?" It's John's book; isn't it? Don't stop: keep going - slowly.
+@lesson en-punc-3 | ADVANCED | PUNCTUATION | Mixed punctuation
+Well, that's one way (not the best) to do it; however, it's fast: 3 steps, 2 checks, and 1 final review - done!
+@lesson en-words-1 | BEGINNER | WORDS | Common short words
+the and for are but not you all can had her was one our out day get has him his how man new now old see two way who boy did its let put say she too use
+@lesson en-words-2 | INTERMEDIATE | WORDS | Longer everyday words
+people because between through another always without important different together children morning evening question problem practice keyboard finger accuracy
+@lesson en-words-3 | ADVANCED | WORDS | Difficult words
+extraordinary responsibility communication environment opportunity unfortunately independent understanding temperature administration characteristic approximately
+@lesson en-sent-1 | BEGINNER | SENTENCES | Short sentences
+The sun is hot. I like my cat. We can run. She has a red hat. He sat on the mat.
+@lesson en-sent-2 | INTERMEDIATE | SENTENCES | Typing advice
+Good typists keep their eyes on the screen. Rhythm matters more than raw speed. Take a short break when your hands feel tired.
+@lesson en-sent-3 | ADVANCED | SENTENCES | Long sentence
+Although speed is impressive, consistent accuracy is what separates a skilled typist from a merely fast one, and it only comes from deliberate practice.
+@lesson en-par-1 | BEGINNER | PARAGRAPHS | My dog
+I have a small dog. His name is Max. Max likes to run in the park. He likes to play with a ball. At night he sleeps on my bed.
+@lesson en-par-2 | INTERMEDIATE | PARAGRAPHS | Learning to touch type
+Learning to type without looking at the keys takes patience. At first it feels slow and awkward, but every session builds muscle memory. After a few weeks your fingers begin to find the right keys on their own.
+@lesson en-par-3 | ADVANCED | PARAGRAPHS | A practice routine
+A reliable typing routine is built on small, deliberate habits. Warm up with the home row, work through one new lesson, then finish with a timed test to measure real progress. Review the keys you miss most often, because targeted practice improves accuracy faster than repeating what you already know.

@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "TYPEMASTER"
+rootProject.name = "TypeMaster"
 include(":app")
