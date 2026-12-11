@@ -1,3 +1,14 @@
 <resources>
-    <string name="app_name">TypeMaster</string>
+    <string name="app_name">InputMapper</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_games">Games</string>
+    <string name="nav_editor">Mapping Editor</string>
+    <string name="nav_keymaps">Keymaps</string>
+    <string name="nav_macros">Macros</string>
+    <string name="nav_devices">Devices</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="fgs_channel_name">InputMapper Foreground Service</string>
+    <string name="fgs_notification_title">InputMapper Stage 1 Active</string>
+    <string name="fgs_notification_text">Foreground service running cleanly</string>
 </resources>

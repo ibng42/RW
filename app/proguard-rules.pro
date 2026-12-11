@@ -1,0 +1,2 @@
+-keep class com.example.inputmapper.data.database.** { *; }
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
