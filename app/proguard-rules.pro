@@ -1,2 +1,4 @@
+# Keep Room entities
 -keep class com.example.inputmapper.data.database.** { *; }
--keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keep class * extends androidx.room.RoomDatabase
+-dontwarn androidx.room.paging.**

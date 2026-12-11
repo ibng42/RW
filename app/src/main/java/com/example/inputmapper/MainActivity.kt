@@ -1,158 +1,67 @@
 package com.example.inputmapper
 
-import android.content.Intent
 import android.os.Bundle
-import android.view.View
-import androidx.activity.viewModels
+import android.view.KeyEvent
+import android.view.MotionEvent
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.setupWithNavController
 import com.example.inputmapper.databinding.ActivityMainBinding
-import com.example.inputmapper.domain.model.AppSection
-import com.example.inputmapper.service.foreground.MappingForegroundService
-import com.example.inputmapper.ui.home.HomeViewModel
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
-import java.util.Locale
+import com.example.inputmapper.input.InputEventHub
+import com.example.inputmapper.ui.editor.EditorFragment
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
-    private val viewModel: HomeViewModel by viewModels()
+    private val inputHub by lazy { InputEventHub.getInstance() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        bindNavigation()
-        bindControls()
-        observeUiState()
-    }
+        setSupportActionBar(binding.toolbar)
 
-    private fun bindNavigation() {
-        val chipToSection = mapOf(
-            binding.chipHome.id to AppSection.HOME,
-            binding.chipGames.id to AppSection.GAMES,
-            binding.chipEditor.id to AppSection.EDITOR,
-            binding.chipKeymaps.id to AppSection.KEYMAPS,
-            binding.chipMacros.id to AppSection.MACROS,
-            binding.chipDevices.id to AppSection.DEVICES,
-            binding.chipSettings.id to AppSection.SETTINGS
-        )
+        val navHostFragment = supportFragmentManager
+            .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+        val navController = navHostFragment.navController
 
-        binding.navChipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
-            val id = checkedIds.firstOrNull() ?: return@setOnCheckedStateChangeListener
-            chipToSection[id]?.let { viewModel.selectSection(it) }
-        }
-    }
-
-    private fun bindControls() {
-        binding.sectionHome.btnToggleService.setOnClickListener {
-            val intent = Intent(this, MappingForegroundService::class.java)
-            if (viewModel.serviceActive.value) {
-                stopService(intent)
-                viewModel.setServiceActive(false)
-            } else {
-                ContextCompat.startForegroundService(this, intent)
-                viewModel.setServiceActive(true)
+        // BottomNavigationView supports a maximum of five destinations.
+        // Secondary destinations (Macros and Settings) live in the toolbar overflow menu.
+        binding.bottomNav.setupWithNavController(navController)
+        binding.toolbar.inflateMenu(R.menu.main_toolbar_menu)
+        binding.toolbar.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                R.id.macrosFragment -> {
+                    navController.navigate(R.id.macrosFragment)
+                    true
+                }
+                R.id.settingsFragment -> {
+                    navController.navigate(R.id.settingsFragment)
+                    true
+                }
+                else -> false
             }
         }
 
-        binding.sectionHome.btnAddProfile.setOnClickListener {
-            viewModel.createProfile(viewModel.profiles.value.size + 1)
-        }
-
-        binding.sectionSettings.swAutoStart.setOnCheckedChangeListener { _, checked ->
-            viewModel.setAutoStart(checked)
-        }
-
-        binding.sectionSettings.swOverlay.setOnCheckedChangeListener { _, checked ->
-            viewModel.setOverlayEnabled(checked)
-        }
-
-        binding.sectionSettings.slSensitivity.addOnChangeListener { _, value, fromUser ->
-            if (fromUser) {
-                viewModel.setSensitivity(value)
-            }
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            binding.toolbar.title = destination.label
         }
     }
 
-    private fun observeUiState() {
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch {
-                    viewModel.section.collectLatest { currentSection ->
-                        when (currentSection) {
-                            AppSection.HOME -> {
-                                binding.sectionHome.root.visibility = View.VISIBLE
-                                binding.sectionStageInfo.root.visibility = View.GONE
-                                binding.sectionSettings.root.visibility = View.GONE
-                            }
-                            AppSection.SETTINGS -> {
-                                binding.sectionHome.root.visibility = View.GONE
-                                binding.sectionStageInfo.root.visibility = View.GONE
-                                binding.sectionSettings.root.visibility = View.VISIBLE
-                            }
-                            else -> {
-                                binding.sectionHome.root.visibility = View.GONE
-                                binding.sectionStageInfo.root.visibility = View.VISIBLE
-                                binding.sectionSettings.root.visibility = View.GONE
-                                binding.sectionStageInfo.tvSectionHeading.text = currentSection.label
-                                binding.sectionStageInfo.tvSectionBody.text = currentSection.stageNotes
-                            }
-                        }
-                    }
-                }
-
-                launch {
-                    viewModel.serviceActive.collectLatest { active ->
-                        binding.sectionHome.tvServiceStatus.text =
-                            "Foreground Service: ${if (active) "Running" else "Stopped"}"
-                        binding.sectionHome.btnToggleService.text =
-                            if (active) "Stop Service" else "Start Service"
-                    }
-                }
-
-                launch {
-                    viewModel.privilegeStatus.collectLatest { status ->
-                        binding.sectionHome.tvPrivilegeInfo.text = status.details
-                    }
-                }
-
-                launch {
-                    viewModel.profiles.collectLatest { list ->
-                        binding.sectionHome.tvProfileSummary.text = "Stored Keymaps: ${list.size}"
-                        binding.sectionHome.tvProfileList.text = if (list.isEmpty()) {
-                            "No profiles created yet."
-                        } else {
-                            list.joinToString("
-") { "• ${it.name} (v${it.schemaVersion})" }
-                        }
-                    }
-                }
-
-                launch {
-                    viewModel.settings.collectLatest { cfg ->
-                        if (binding.sectionSettings.swAutoStart.isChecked != cfg.autoStartService) {
-                            binding.sectionSettings.swAutoStart.isChecked = cfg.autoStartService
-                        }
-                        if (binding.sectionSettings.swOverlay.isChecked != cfg.overlayEnabled) {
-                            binding.sectionSettings.swOverlay.isChecked = cfg.overlayEnabled
-                        }
-                        if (binding.sectionSettings.slSensitivity.value != cfg.sensitivity) {
-                            binding.sectionSettings.slSensitivity.value = cfg.sensitivity
-                        }
-                        binding.sectionSettings.tvSensitivityValue.text = String.format(
-                            Locale.US,
-                            "Sensitivity: %.2fx",
-                            cfg.sensitivity
-                        )
-                    }
-                }
-            }
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        // Editor key-capture takes priority
+        val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment)
+        val current = navHost?.childFragmentManager?.primaryNavigationFragment
+        if (current is EditorFragment && current.handleKeyEvent(event)) {
+            return true
         }
+        inputHub.onKeyEvent(event)
+        return super.dispatchKeyEvent(event)
+    }
+
+    override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
+        inputHub.onGenericMotionEvent(event)
+        return super.dispatchGenericMotionEvent(event)
     }
 }
