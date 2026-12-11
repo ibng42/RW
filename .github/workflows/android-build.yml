@@ -29,6 +29,14 @@ jobs:
       - name: Cache Gradle packages
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Ensure gradlew is executable and wrapper jar exists
+        run: |
+          chmod +x ./gradlew
+          if [ ! -f gradle/wrapper/gradle-wrapper.jar ] && command -v gradle >/dev/null 2>&1; then
+            gradle wrapper --gradle-version 9.3.1 --distribution-type bin
+            chmod +x ./gradlew
+          fi
+
       - name: Run unit tests, lintDebug, and assembleDebug
         run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug
 
