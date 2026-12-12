@@ -93,4 +93,7 @@
     <string name="edit">Edit</string>
     <string name="enabled">Enabled</string>
     <string name="disabled">Disabled</string>
+    <string name="accessibility_service_label">InputMapper hardware key capture</string>
+    <string name="accessibility_service_description">Observes hardware keyboard key events for input mapping. Key presses are not blocked.</string>
+    <string name="accessibility_enable_hint">Enable InputMapper hardware key capture in the Accessibility settings.</string>
 </resources>

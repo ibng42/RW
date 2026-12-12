@@ -56,7 +56,8 @@ class MainActivity : AppCompatActivity() {
         if (current is EditorFragment && current.handleKeyEvent(event)) {
             return true
         }
-        inputHub.onKeyEvent(event)
+        // System-wide key events are supplied by GlobalKeyCaptureService when
+        // the user enables it. Avoid publishing duplicate events here.
         return super.dispatchKeyEvent(event)
     }
 

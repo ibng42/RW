@@ -12,8 +12,8 @@ android {
         applicationId = "com.example.inputmapper"
         minSdk = 26
         targetSdk = 35
-        versionCode = 9
-        versionName = "1.0.0-stage8"
+        versionCode = 12
+        versionName = "1.0.0-stage8.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

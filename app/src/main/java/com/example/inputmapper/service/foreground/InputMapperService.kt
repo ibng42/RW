@@ -12,12 +12,23 @@ import androidx.core.app.NotificationCompat
 import com.example.inputmapper.MainActivity
 import com.example.inputmapper.R
 import com.example.inputmapper.domain.model.ServiceState
+import com.example.inputmapper.input.InputEventHub
+import com.example.inputmapper.mapping.KeymapJson
+import com.example.inputmapper.mapping.runtime.MappingRuntimeController
+import com.example.inputmapper.root.RootInputInjector
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 
 /**
  * Foreground service that will host the mapping engine in later stages.
- * Stage 1: start/stop + notification only. No input injection yet.
+ * Hosts the mapping runtime while the foreground service is active.
  */
 class InputMapperService : Service() {
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var runtimeController: MappingRuntimeController? = null
+    private val inputInjector by lazy { RootInputInjector() }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -29,6 +40,7 @@ class InputMapperService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> {
+                stopRuntime()
                 stopForeground(STOP_FOREGROUND_REMOVE)
                 stopSelf()
                 currentState = ServiceState.STOPPED
@@ -38,14 +50,43 @@ class InputMapperService : Service() {
                 val notification = buildNotification()
                 startForeground(NOTIFICATION_ID, notification)
                 currentState = ServiceState.RUNNING
+                configureRuntime(intent)
             }
         }
         return START_STICKY
     }
 
     override fun onDestroy() {
+        stopRuntime()
+        serviceScope.cancel()
         currentState = ServiceState.STOPPED
         super.onDestroy()
+    }
+
+    private fun configureRuntime(intent: Intent?) {
+        val json = intent?.getStringExtra(EXTRA_KEYMAP_JSON) ?: return
+        val width = intent.getIntExtra(EXTRA_SCREEN_WIDTH, 0)
+        val height = intent.getIntExtra(EXTRA_SCREEN_HEIGHT, 0)
+        if (width <= 0 || height <= 0) return
+        try {
+            val document = KeymapJson.fromJson(json)
+            stopRuntime()
+            runtimeController = MappingRuntimeController(
+                scope = serviceScope,
+                hub = InputEventHub.getInstance(),
+                documentProvider = { document },
+                screenSizeProvider = { width to height },
+                tap = { x, y -> inputInjector.tap(x, y, width, height) }
+            ).also { it.start() }
+        } catch (_: Exception) {
+            stopRuntime()
+            currentState = ServiceState.ERROR
+        }
+    }
+
+    private fun stopRuntime() {
+        runtimeController?.stop()
+        runtimeController = null
     }
 
     private fun createNotificationChannel() {
@@ -89,6 +130,9 @@ class InputMapperService : Service() {
         const val CHANNEL_ID = "input_mapper_service"
         const val NOTIFICATION_ID = 1001
         const val ACTION_STOP = "com.example.inputmapper.STOP_SERVICE"
+        const val EXTRA_KEYMAP_JSON = "com.example.inputmapper.extra.KEYMAP_JSON"
+        const val EXTRA_SCREEN_WIDTH = "com.example.inputmapper.extra.SCREEN_WIDTH"
+        const val EXTRA_SCREEN_HEIGHT = "com.example.inputmapper.extra.SCREEN_HEIGHT"
 
         @Volatile
         var currentState: ServiceState = ServiceState.STOPPED

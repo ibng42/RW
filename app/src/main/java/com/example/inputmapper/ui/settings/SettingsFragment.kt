@@ -62,7 +62,14 @@ class SettingsFragment : Fragment() {
 
         val soon = { Toast.makeText(requireContext(), "Detailed settings – later stages", Toast.LENGTH_SHORT).show() }
         binding.cardGeneral.setOnClickListener { soon() }
-        binding.cardInput.setOnClickListener { soon() }
+        binding.cardInput.setOnClickListener {
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            Toast.makeText(
+                requireContext(),
+                R.string.accessibility_enable_hint,
+                Toast.LENGTH_LONG
+            ).show()
+        }
         binding.cardMouse.setOnClickListener { soon() }
         binding.cardCursor.setOnClickListener { soon() }
         binding.cardOverlay.setOnClickListener { startOverlay() }

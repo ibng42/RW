@@ -155,3 +155,33 @@ Coordinates normalized 0–1 relative to screen.
 - This is a low-level injection backend only. It is not yet connected to `InputEventHub`, mapping zones, macro playback, or the editor runtime.
 - Android display dimensions must be supplied by the caller; coordinates are physical display pixels.
 - Build and device-level root injection must be verified in CI/on a rooted device before relying on it.
+
+
+## Stage 8.1 — Mapping runtime bridge
+- Added `MappingRuntimeEngine` to translate mapped physical key-down events into normalized zone-center taps.
+- Added repeat suppression until key-up, disabled-zone filtering, screen-bound coordinate conversion, and TAP / DOUBLE_TAP handling.
+- Added `MappingRuntimeController` to collect `InputEventHub` events and dispatch validated taps through the root injector.
+- `InputMapperService` can now receive a keymap JSON plus screen width/height extras to start the runtime; stopping the service cancels the controller.
+- HOLD, TOGGLE, LONG_PRESS, and REPEAT are intentionally not simulated as taps; persistent touch-down/up injection is a later capability.
+- Current event source remains the app's `InputEventHub`; Android does not deliver arbitrary game-window hardware events to the activity while another app is foreground. System-wide input capture is not included in this stage.
+
+
+## Stage 8.2 — System-wide hardware keyboard capture
+
+- Added `GlobalKeyCaptureService`, an Android AccessibilityService requesting key-event filtering.
+- The user must explicitly enable InputMapper under Android Settings → Accessibility → Installed/Downloaded apps.
+- Key-down and key-up events are forwarded to `InputEventHub` across apps.
+- The service always returns `false`: it observes events and does not block normal keyboard input.
+- Accessibility window-content retrieval is disabled.
+- MainActivity no longer republishes local key events, avoiding duplicate key events when the accessibility service is active.
+- This stage captures hardware keyboard events only. System-wide mouse motion/button capture is not implemented; generic mouse events remain app-window scoped.
+- Accessibility service enablement and actual device behavior must be verified on a physical Android device.
+
+
+## Stage 8.3 — Accessibility mouse-motion bridge
+- Enabled the Android accessibility `flagSendMotionEvents` opt-in alongside hardware key filtering.
+- Added the Android 14+ `onMotionEvent` callback and forwards only events whose source identifies a mouse or relative mouse.
+- Reuses `InputEventHub` mouse normalization for buttons, scroll, and supported relative movement.
+- Motion events are observed only; the service does not consume or inject them.
+- Added source-filter unit tests and bumped app version to 1.0.0-stage8.3 (versionCode 12).
+- Important: Android/device policy may not deliver mouse events to AccessibilityService on every device. This is a best-effort bridge, not a guaranteed universal mouse hook; test on the target device.
