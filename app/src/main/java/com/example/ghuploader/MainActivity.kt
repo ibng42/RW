@@ -695,16 +695,13 @@ class MainActivity : AppCompatActivity() {
         val url = "https://github.com/${repo.fullName}/blob/${panel.currentBranch}/${node.path}"
 
         MaterialAlertDialogBuilder(this)
-            .setTitle(node.name)
-            .setMessage("Path: ${node.path}
-Size: ${formatBytes(node.size)}")
-            .setPositiveButton("Edit Code") { _, _ ->
-                openCodeEditorForExistingFile(panel, node)
+            .setPositiveButton("Edit Code") { _: DialogInterface, _: Int ->
+            openCodeEditorForExistingFile(panel, node)
             }
-            .setNeutralButton("Copy URL") { _, _ ->
-                val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                cm.setPrimaryClip(ClipData.newPlainText("GitHub URL", url))
-                Toast.makeText(this, "URL copied", Toast.LENGTH_SHORT).show()
+            .setNeutralButton("Copy URL") { _: DialogInterface, _: Int ->
+            val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+             cm.setPrimaryClip(ClipData.newPlainText("GitHub URL", url))
+               Toast.makeText(this, "URL copied", Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton("Close", null)
             .show()

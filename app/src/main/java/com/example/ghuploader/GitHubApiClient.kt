@@ -130,8 +130,7 @@ class GitHubApiClient {
 
     fun readFileUtf8(token: String, repoFullName: String, blobSha: String): String {
         val blobObj = callObject(token, "GET", "/repos/$repoFullName/git/blobs/$blobSha", null)
-        val contentB64 = blobObj.optString("content", "").replace("
-", "")
+        val contentB64 = blobObj.optString("content", "").replace("", "")
         return String(Base64.decode(contentB64, Base64.DEFAULT), Charsets.UTF_8)
     }
 
