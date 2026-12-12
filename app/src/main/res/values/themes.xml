@@ -1,8 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">#2C2C2C</item>
-        <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorSecondary">#238636</item>
-        <item name="android:statusBarColor">#222222</item>
+    <!-- App-wide dark HUD theme (single dark look, matches the demo UI) -->
+    <style name="Theme.InputMapper" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/hud_accent</item>
+        <item name="colorOnPrimary">@color/hud_on_accent</item>
+        <item name="colorPrimaryContainer">@color/hud_accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/hud_accent</item>
+        <item name="colorSecondary">@color/hud_accent</item>
+        <item name="colorOnSecondary">@color/hud_on_accent</item>
+        <item name="colorSecondaryContainer">@color/hud_accent_soft</item>
+        <item name="colorOnSecondaryContainer">@color/hud_accent</item>
+        <item name="colorTertiary">@color/hud_swatch_yellow</item>
+        <item name="colorError">@color/hud_swatch_red</item>
+        <item name="android:colorBackground">@color/hud_bg</item>
+        <item name="colorOnBackground">@color/hud_text</item>
+        <item name="colorSurface">@color/hud_bg</item>
+        <item name="colorOnSurface">@color/hud_text</item>
+        <item name="colorSurfaceVariant">@color/hud_card</item>
+        <item name="colorOnSurfaceVariant">@color/hud_text_dim</item>
+        <item name="colorSurfaceContainerLowest">@color/hud_bg</item>
+        <item name="colorSurfaceContainerLow">@color/hud_card</item>
+        <item name="colorSurfaceContainer">@color/hud_card</item>
+        <item name="colorSurfaceContainerHigh">@color/hud_card</item>
+        <item name="colorSurfaceContainerHighest">@color/hud_card</item>
+        <item name="colorOutline">@color/hud_text_dim</item>
+        <item name="colorOutlineVariant">@color/hud_card_stroke</item>
+        <item name="materialCardViewStyle">@style/Widget.InputMapper.Card</item>
+        <item name="android:statusBarColor">@color/hud_bg</item>
+        <item name="android:navigationBarColor">@color/hud_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Widget.InputMapper.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/hud_card</item>
+        <item name="cardCornerRadius">8dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/hud_card_stroke</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Widget.InputMapper.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/hud_accent_soft</item>
     </style>
 </resources>

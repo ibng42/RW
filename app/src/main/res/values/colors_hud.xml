@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="hud_bg">#0F1515</color>
+    <color name="hud_panel">#E60F1515</color>
+    <color name="hud_card">#181E1E</color>
+    <color name="hud_card_stroke">#1AFFFFFF</color>
+    <color name="hud_track">#292F2F</color>
+    <color name="hud_accent">#21F1A8</color>
+    <color name="hud_accent_soft">#3321F1A8</color>
+    <color name="hud_on_accent">#0F1515</color>
+    <color name="hud_text">#FFFFFF</color>
+    <color name="hud_text_dim">#DA9B9B9B</color>
+    <color name="hud_scrim">#73000000</color>
+    <color name="hud_swatch_red">#FF3B30</color>
+    <color name="hud_swatch_yellow">#FFD60A</color>
+</resources>

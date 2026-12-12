@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_general_desc">App behaviour, language and startup options</string>
+    <string name="settings_input_desc">Enable the accessibility service for keyboard and mouse capture</string>
+    <string name="settings_mouse_desc">Cursor speed, polling rate and general mouse options</string>
+    <string name="settings_cursor_desc">Customize cursor style, size and color</string>
+    <string name="settings_overlay_desc">Floating panel with quick mouse and crosshair settings</string>
+    <string name="settings_adb_desc">Authorized ADB / Shizuku connection</string>
+    <string name="settings_backup_desc">Export and import your keymaps</string>
+
+    <string name="hud_tab_mouse">Mouse</string>
+    <string name="hud_tab_crosshair">Crosshair</string>
+    <string name="hud_mouse_title">Mouse Settings</string>
+    <string name="hud_mouse_desc">Cursor speed and polling rate, plus general mouse options</string>
+    <string name="hud_cursor_speed">Cursor Speed</string>
+    <string name="hud_cursor_size">Cursor Size</string>
+    <string name="hud_polling_rate">Polling Rate</string>
+    <string name="hud_polling_desc">How often mouse movement is read per second</string>
+    <string name="hud_cursor_style">Cursor Style</string>
+    <string name="hud_cursor_style_desc">Customize the cursor style to your preference</string>
+    <string name="hud_cursor_color">Cursor Color</string>
+    <string name="hud_crosshair_title">Crosshair Assist</string>
+    <string name="hud_crosshair_desc">Custom crosshair with adjustable position and style for more comfortable aiming</string>
+    <string name="hud_crosshair_show">Show Crosshair</string>
+    <string name="hud_position">Position</string>
+    <string name="hud_reset_x">Reset X</string>
+    <string name="hud_reset_y">Reset Y</string>
+    <string name="hud_style">Style</string>
+    <string name="hud_overlay_settings">Overlay settings</string>
+</resources>
